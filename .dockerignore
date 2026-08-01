@@ -1,0 +1,8 @@
+.git
+.github
+node_modules
+npm-debug.log
+data/uploads/*
+!data/uploads/.gitkeep
+test
+README.md

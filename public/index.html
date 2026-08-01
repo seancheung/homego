@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0b0f">
+    <meta name="description" content="Your private home for LAN services">
+    <title>Homego</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/styles.css?v=11">
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3.5 8.3 12 3l8.5 5.3L12 13.6 3.5 8.3Z" fill="currentColor"/>
+            <path d="m4.4 13.4 7.6 4.8 7.6-4.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+            <path d="m7.2 17.7 4.8 3 4.8-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
+          </svg>
+        </span>
+        <span class="brand-word">HOMEGO</span>
+      </a>
+      <div class="search-wrap nav-search">
+        <span id="searchIcon" class="search-icon"></span>
+        <input id="searchInput" type="search" placeholder="Search services" autocomplete="off" aria-label="Search services">
+        <kbd>/</kbd>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" class="icon-button" type="button" aria-label="Change theme" title="Change theme"></button>
+        <button id="reloadBtn" class="soft-button edit-only" type="button">Reload YAML</button>
+        <button id="settingsBtn" class="icon-button edit-only" type="button" aria-label="Dashboard settings" title="Dashboard settings"></button>
+        <button id="editBtn" class="icon-button edit-button" type="button" aria-label="Edit dashboard" title="Edit dashboard"></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="groups" class="groups" aria-live="polite"></section>
+      <button id="addGroupBtn" class="add-group edit-only" type="button"><span>＋</span> Add group</button>
+      <div id="emptySearch" class="empty-state" hidden>
+        <span class="empty-icon">⌁</span>
+        <h2>No services found</h2>
+        <p>Try another name or description.</p>
+      </div>
+    </main>
+
+    <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+    <dialog id="editorDialog" class="modal">
+      <form id="editorForm" method="dialog">
+        <div class="modal-head">
+          <div><span class="modal-kicker">Navigation</span><h2 id="editorTitle">Add service</h2></div>
+          <button class="close-button" type="button" data-close aria-label="Close">×</button>
+        </div>
+        <input id="serviceId" type="hidden">
+        <div class="field-grid">
+          <label>Group<select id="serviceGroup" required></select></label>
+          <label>Name<input id="serviceName" maxlength="80" placeholder="Jellyfin" required></label>
+        </div>
+        <label>URL<input id="serviceUrl" type="text" placeholder="https://jellyfin.local" required></label>
+        <label>Description <span class="optional">Optional</span><input id="serviceDescription" maxlength="140" placeholder="Movies & shows"></label>
+        <fieldset>
+          <legend>Choose an icon</legend>
+          <div id="iconPicker" class="icon-picker"></div>
+          <div class="icon-library">
+            <div class="icon-library-head">
+              <span>selfh.st/icons</span>
+              <a href="https://selfh.st/icons/" target="_blank" rel="noopener noreferrer">Browse library ↗</a>
+            </div>
+            <input id="selfhstSearch" type="search" placeholder="Search icons, e.g. Immich" autocomplete="off" aria-label="Search selfh.st icons">
+            <div id="selfhstResults" class="selfhst-results"><p>Type at least 2 characters to search the library.</p></div>
+            <label id="selfhstVariantRow" class="selfhst-variant" hidden>Icon appearance
+              <select id="selfhstVariant">
+                <option value="light">Light variant · colored background</option>
+                <option value="original">Original variant · no background</option>
+              </select>
+            </label>
+          </div>
+          <label class="upload-button">
+            <input id="iconUpload" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <span>↑</span> Upload custom image <small>Max 2 MB</small>
+          </label>
+          <input id="serviceIcon" type="hidden" value="link">
+        </fieldset>
+        <div class="modal-actions">
+          <button class="soft-button" type="button" data-close>Cancel</button>
+          <button class="primary-button" type="submit">Save service</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="groupDialog" class="modal small-modal">
+      <form id="groupForm" method="dialog">
+        <div class="modal-head">
+          <div><span class="modal-kicker">Collection</span><h2 id="groupTitle">Add group</h2></div>
+          <button class="close-button" type="button" data-close aria-label="Close">×</button>
+        </div>
+        <input id="groupId" type="hidden">
+        <label>Group name<input id="groupName" maxlength="80" placeholder="Media" required></label>
+        <div class="modal-actions">
+          <button class="soft-button" type="button" data-close>Cancel</button>
+          <button class="primary-button" type="submit">Save group</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="settingsDialog" class="modal small-modal">
+      <form id="settingsForm" method="dialog">
+        <div class="modal-head">
+          <div><span class="modal-kicker">Dashboard</span><h2>Settings</h2></div>
+          <button class="close-button" type="button" data-close aria-label="Close">×</button>
+        </div>
+        <label>Logo text <span class="optional">Optional</span><input id="settingsLogoText" maxlength="24" placeholder="HOMEGO"></label>
+        <label>Default theme<select id="settingsTheme"><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <label>Card size<select id="settingsCardSize"><option value="compact">Compact · more cards</option><option value="standard" selected>Standard</option><option value="large">Large · more detail</option></select></label>
+        <p class="settings-note">The theme button temporarily overrides this setting on your current browser.</p>
+        <div class="modal-actions">
+          <button class="soft-button" type="button" data-close>Cancel</button>
+          <button class="primary-button" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/app.js?v=11"></script>
+  </body>
+</html>

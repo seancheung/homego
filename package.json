@@ -1,0 +1,17 @@
+{
+  "name": "homego",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight, Apple TV-inspired homepage for LAN services",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  }
+}

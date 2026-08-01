@@ -1,0 +1,40 @@
+title: Home
+subtitle: Your space. One place.
+logoText: DS423+
+theme: system
+cardSize: compact
+groups:
+  - id: favorites
+    name: Favorites
+    services:
+      - id: jellyfin
+        name: Jellyfin
+        url: https://jellyfin.local
+        icon: sh:jellyfin
+        description: Movies & shows
+        iconVariant: light
+      - id: home-assistant
+        name: Home Assistant
+        url: https://homeassistant.local
+        icon: sh:jellyfin
+        description: Smart home
+        iconVariant: original
+      - id: synology
+        name: Synology
+        url: https://nas.local
+        icon: sh:synology
+        description: Files & backups
+        iconVariant: original
+  - id: tools
+    name: Tools
+    services:
+      - id: router
+        name: Router
+        url: http://192.168.1.1
+        icon: network
+        description: Network settings
+      - id: uptime-kuma
+        name: Uptime Kuma
+        url: https://status.local
+        icon: monitor
+        description: Service health

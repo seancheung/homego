@@ -33,15 +33,20 @@ test('config can be loaded, saved, and reloaded from YAML', async t => {
   initial.logoText = 'HOMELAB';
   initial.cardSize = 'compact';
   initial.groups[0].services[0].icon = 'sh:immich';
-  initial.groups[0].services[0].iconVariant = 'original';
+  delete initial.groups[0].services[0].iconVariant;
+  initial.groups[0].services[0].iconBackground = false;
   response = await fetch(`${base}/api/config`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(initial) });
   assert.equal(response.status, 200);
-  assert.equal((await response.json()).title, 'My LAN');
+  const saved = await response.json();
+  assert.equal(saved.title, 'My LAN');
+  assert.equal(saved.groups[0].services[0].iconVariant, 'original');
+  assert.equal(saved.groups[0].services[0].iconBackground, false);
   const savedYaml = await readFile(join(dataDir, 'config.yaml'), 'utf8');
   assert.match(savedYaml, /title: My LAN/);
   assert.match(savedYaml, /logoText: HOMELAB/);
   assert.match(savedYaml, /cardSize: compact/);
   assert.match(savedYaml, /iconVariant: original/);
+  assert.match(savedYaml, /iconBackground: false/);
 
   response = await fetch(`${base}/api/reload`, { method: 'POST' });
   assert.equal((await response.json()).title, 'My LAN');

@@ -7,7 +7,7 @@ A small, self-hosted home page for LAN services. Homego has an Apple TV-inspired
 - Fast, responsive dashboard with no frontend framework or build step
 - Service groups, preset icons, and custom image uploads
 - Searchable [selfh.st/icons](https://selfh.st/icons/) integration
-- In-browser editing with atomic YAML saves
+- In-browser editing with drag-and-drop card sorting and atomic YAML saves
 - Manual YAML editing with a **Reload YAML** action
 - System, light, and dark themes
 - Compact, standard, and large card density settings
@@ -46,7 +46,7 @@ groups:
         description: Movies & shows
 ```
 
-Preset icon names are `home`, `media`, `storage`, `network`, `monitor`, `download`, `cloud`, `terminal`, `code`, `shield`, `game`, `camera`, and `link`. selfh.st icons use the `sh:<reference>` format, such as `sh:immich` or `sh:home-assistant`. They use the light variant by default; set `iconVariant: original` on a service to use the original asset without a colored background. Uploaded images are saved under `data/uploads` and referenced by path in YAML.
+Preset icon names are `home`, `media`, `storage`, `network`, `monitor`, `download`, `cloud`, `terminal`, `code`, `shield`, `game`, `camera`, and `link`. selfh.st icons use the `sh:<reference>` format, such as `sh:immich` or `sh:home-assistant`, and use the original artwork by default. Set `iconVariant: light` to use the light asset. Card icon backgrounds are enabled by default; set `iconBackground: false` to remove one. Uploaded images are saved under `data/uploads` and referenced by path in YAML.
 
 ## Build and publish with GitHub
 

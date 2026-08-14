@@ -41,6 +41,7 @@ function escapeHtml(value) {
 function id() { return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`; }
 function isImage(icon) { return String(icon).startsWith('/uploads/'); }
 function isSelfhst(icon) { return String(icon).startsWith('sh:'); }
+function usesIconBackground(service) { return service.iconBackground !== false; }
 function selfhstIconUrl(reference, variant = 'original') {
   const suffix = variant === 'light' ? '-light' : '';
   return `https://cdn.jsdelivr.net/gh/selfhst/icons/webp/${encodeURIComponent(reference)}${suffix}.webp`;
@@ -85,8 +86,8 @@ function serviceIcon(service) {
   if (isSelfhst(service.icon)) {
     const reference = service.icon.slice(3);
     const originalUrl = selfhstIconUrl(reference);
-    if (service.iconVariant === 'original') return `<img src="${originalUrl}" alt="" loading="lazy" decoding="async" data-selfhst>`;
-    return `<img src="${selfhstIconUrl(reference, 'light')}" alt="" loading="lazy" decoding="async" data-selfhst data-fallback="${originalUrl}">`;
+    if (service.iconVariant === 'light') return `<img src="${selfhstIconUrl(reference, 'light')}" alt="" loading="lazy" decoding="async" data-selfhst data-fallback="${originalUrl}">`;
+    return `<img src="${originalUrl}" alt="" loading="lazy" decoding="async" data-selfhst>`;
   }
   return svg(service.icon);
 }
@@ -132,12 +133,13 @@ function render() {
     if (query && !services.length) return '';
     const cards = services.map((service, serviceIndex) => {
       const actualIndex = group.services.indexOf(service);
-      return `<a class="card" href="${escapeHtml(service.url)}" target="_blank" rel="noopener noreferrer" style="--card-accent:${accents[(actualIndex + groupIndex * 3) % accents.length]}" data-service="${escapeHtml(service.id)}" data-group="${escapeHtml(group.id)}">
+      return `<a class="card" href="${escapeHtml(service.url)}" target="_blank" rel="noopener noreferrer" draggable="${state.editing}" style="--card-accent:${accents[(actualIndex + groupIndex * 3) % accents.length]}" data-service="${escapeHtml(service.id)}" data-group="${escapeHtml(group.id)}">
         <div class="card-controls">
+          <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⠿</span>
           <button type="button" class="card-control" data-action="edit-service" data-group="${escapeHtml(group.id)}" data-service="${escapeHtml(service.id)}" aria-label="Edit ${escapeHtml(service.name)}">✎</button>
           <button type="button" class="card-control" data-action="delete-service" data-group="${escapeHtml(group.id)}" data-service="${escapeHtml(service.id)}" aria-label="Delete ${escapeHtml(service.name)}">×</button>
         </div>
-        <div class="card-top"><span class="service-icon${isSelfhst(service.icon) && service.iconVariant === 'original' ? ' icon-clear' : ''}">${serviceIcon(service)}</span><span class="launch-icon">${svg('external')}</span></div>
+        <div class="card-top"><span class="service-icon${usesIconBackground(service) ? '' : ' icon-clear'}">${serviceIcon(service)}</span><span class="launch-icon">${svg('external')}</span></div>
         <div class="service-info"><h3 class="service-name">${escapeHtml(service.name)}</h3><p class="service-description">${escapeHtml(service.description || service.url)}</p></div>
       </a>`;
     }).join('');
@@ -180,7 +182,8 @@ function openService(groupId, serviceId = '') {
   $('#serviceUrl').value = service?.url || '';
   $('#serviceDescription').value = service?.description || '';
   fillGroupOptions(groupId);
-  $('#selfhstVariant').value = service?.iconVariant === 'original' ? 'original' : 'light';
+  $('#selfhstVariant').value = service?.iconVariant === 'light' ? 'light' : 'original';
+  $('#serviceIconBackground').checked = service?.iconBackground !== false;
   selectIcon(service?.icon || 'link');
   $('#iconUpload').value = '';
   const selfhstReference = isSelfhst(service?.icon) ? service.icon.slice(3) : '';
@@ -248,6 +251,74 @@ $('#groups').addEventListener('click', event => {
   }
 });
 
+function clearDropIndicators() {
+  $$('.drop-before, .drop-after', $('#groups')).forEach(card => card.classList.remove('drop-before', 'drop-after'));
+  $$('.drop-at-end', $('#groups')).forEach(cards => cards.classList.remove('drop-at-end'));
+}
+
+function isAfterCard(event, card) {
+  const rect = card.getBoundingClientRect();
+  const yDistance = event.clientY - (rect.top + rect.height / 2);
+  return Math.abs(yDistance) > rect.height / 4 ? yDistance > 0 : event.clientX > rect.left + rect.width / 2;
+}
+
+$('#groups').addEventListener('dragstart', event => {
+  const card = event.target.closest('.card');
+  if (!state.editing || !card) { event.preventDefault(); return; }
+  state.dragging = { groupId: card.dataset.group, serviceId: card.dataset.service };
+  card.classList.add('dragging');
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', card.dataset.service);
+});
+
+$('#groups').addEventListener('dragover', event => {
+  if (!state.dragging) return;
+  const cards = event.target.closest('.cards');
+  if (!cards) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  clearDropIndicators();
+  const card = event.target.closest('.card:not(.dragging)');
+  if (card) card.classList.add(isAfterCard(event, card) ? 'drop-after' : 'drop-before');
+  else cards.classList.add('drop-at-end');
+});
+
+$('#groups').addEventListener('drop', event => {
+  if (!state.dragging) return;
+  const cards = event.target.closest('.cards');
+  if (!cards) return;
+  event.preventDefault();
+  const source = state.dragging;
+  const sourceGroup = state.config.groups.find(group => group.id === source.groupId);
+  const sourceIndex = sourceGroup?.services.findIndex(service => service.id === source.serviceId) ?? -1;
+  const rawTarget = event.target.closest('.card');
+  if (sourceIndex < 0 || rawTarget?.dataset.service === source.serviceId) {
+    clearDropIndicators();
+    return;
+  }
+
+  const [service] = sourceGroup.services.splice(sourceIndex, 1);
+  const targetGroupId = cards.closest('[data-group-section]').dataset.groupSection;
+  const targetGroup = state.config.groups.find(group => group.id === targetGroupId);
+  const targetCard = event.target.closest('.card:not(.dragging)');
+  if (targetCard) {
+    const targetIndex = targetGroup.services.findIndex(item => item.id === targetCard.dataset.service);
+    const insertAt = targetIndex + (targetCard.classList.contains('drop-after') ? 1 : 0);
+    targetGroup.services.splice(insertAt, 0, service);
+  } else targetGroup.services.push(service);
+
+  state.dragging = null;
+  clearDropIndicators();
+  render();
+  persist('Card order saved');
+});
+
+$('#groups').addEventListener('dragend', () => {
+  state.dragging = null;
+  clearDropIndicators();
+  $('.card.dragging', $('#groups'))?.classList.remove('dragging');
+});
+
 $('#iconPicker').addEventListener('click', event => {
   const button = event.target.closest('[data-icon]');
   if (button) selectIcon(button.dataset.icon);
@@ -299,13 +370,15 @@ $('#editorForm').addEventListener('submit', event => {
     url: $('#serviceUrl').value.trim(),
     description: $('#serviceDescription').value.trim(),
     icon,
+    iconBackground: $('#serviceIconBackground').checked,
     ...(isSelfhst(icon) ? { iconVariant: $('#selfhstVariant').value } : {})
   };
   if (!/^https?:\/\//i.test(service.url) && !service.url.startsWith('/')) { toast('URL must start with http:// or https://', true); return; }
-  if (existingId) {
-    state.config.groups.forEach(group => { group.services = group.services.filter(item => item.id !== existingId); });
-  }
-  targetGroup.services.push(service);
+  const currentGroup = state.config.groups.find(group => group.services.some(item => item.id === existingId));
+  const currentIndex = currentGroup?.services.findIndex(item => item.id === existingId) ?? -1;
+  if (existingId) state.config.groups.forEach(group => { group.services = group.services.filter(item => item.id !== existingId); });
+  if (currentGroup === targetGroup && currentIndex >= 0) targetGroup.services.splice(currentIndex, 0, service);
+  else targetGroup.services.push(service);
   $('#editorDialog').close();
   persist(existingId ? 'Service updated' : 'Service added');
 });

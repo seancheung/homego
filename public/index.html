@@ -10,7 +10,7 @@
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=11">
+    <link rel="stylesheet" href="/styles.css?v=12">
   </head>
   <body>
     <div class="ambient ambient-one"></div>
@@ -76,14 +76,18 @@
             <div id="selfhstResults" class="selfhst-results"><p>Type at least 2 characters to search the library.</p></div>
             <label id="selfhstVariantRow" class="selfhst-variant" hidden>Icon appearance
               <select id="selfhstVariant">
-                <option value="light">Light variant · colored background</option>
-                <option value="original">Original variant · no background</option>
+                <option value="original">Original artwork</option>
+                <option value="light">Light artwork</option>
               </select>
             </label>
           </div>
           <label class="upload-button">
             <input id="iconUpload" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
             <span>↑</span> Upload custom image <small>Max 2 MB</small>
+          </label>
+          <label class="check-row">
+            <input id="serviceIconBackground" type="checkbox" role="switch" checked>
+            <span><strong>Icon background color</strong><small>Show the colored tile behind the icon</small></span>
           </label>
           <input id="serviceIcon" type="hidden" value="link">
         </fieldset>
@@ -126,6 +130,6 @@
       </form>
     </dialog>
 
-    <script type="module" src="/app.js?v=11"></script>
+    <script type="module" src="/app.js?v=12"></script>
   </body>
 </html>

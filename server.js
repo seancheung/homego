@@ -68,7 +68,8 @@ function cleanConfig(value) {
         url,
         icon: String(service.icon || 'link').slice(0, 200),
         description: String(service.description || '').slice(0, 140),
-        ...(String(service.icon || '').startsWith('sh:') ? { iconVariant: service.iconVariant === 'original' ? 'original' : 'light' } : {})
+        iconBackground: service.iconBackground !== false,
+        ...(String(service.icon || '').startsWith('sh:') ? { iconVariant: service.iconVariant === 'light' ? 'light' : 'original' } : {})
       };
     }) : []
   })) : [];

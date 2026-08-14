@@ -30,9 +30,9 @@ const defaults = {
       id: 'favorites',
       name: 'Favorites',
       services: [
-        { id: 'nas', name: 'Synology', url: 'https://nas.local', icon: 'storage', description: 'Files & backups' },
-        { id: 'media', name: 'Jellyfin', url: 'https://jellyfin.local', icon: 'media', description: 'Movies & shows' },
-        { id: 'home', name: 'Home Assistant', url: 'https://homeassistant.local', icon: 'home', description: 'Smart home' }
+        { id: 'nas', name: 'Synology', url: 'https://nas.local', icon: 'hard-drive', description: 'Files & backups' },
+        { id: 'media', name: 'Jellyfin', url: 'https://jellyfin.local', icon: 'clapperboard', description: 'Movies & shows' },
+        { id: 'home', name: 'Home Assistant', url: 'https://homeassistant.local', icon: 'house', description: 'Smart home' }
       ]
     },
     {
@@ -40,7 +40,7 @@ const defaults = {
       name: 'Tools',
       services: [
         { id: 'router', name: 'Router', url: 'http://192.168.1.1', icon: 'network', description: 'Network settings' },
-        { id: 'monitor', name: 'Uptime Kuma', url: 'https://status.local', icon: 'monitor', description: 'Service health' }
+        { id: 'monitor', name: 'Uptime Kuma', url: 'https://status.local', icon: 'activity', description: 'Service health' }
       ]
     }
   ]

@@ -1,37 +1,20 @@
+import { lucideIcons, lucideIconNames } from './lucide-icons.js';
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-const iconPaths = {
-  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10M9 20v-6h6v6"/>',
-  media: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>',
-  storage: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/>',
-  network: '<circle cx="12" cy="12" r="2"/><path d="M5.6 8.4a9 9 0 0 1 12.8 0M8.5 11.3a5 5 0 0 1 7 0M2.8 5.6a13 13 0 0 1 18.4 0M12 14v6"/>',
-  monitor: '<path d="M4 19V9a8 8 0 0 1 16 0v10"/><path d="M4 15h3l2-5 3 8 3-6 2 3h3"/>',
-  download: '<path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>',
-  code: '<path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12"/>',
-  cloud: '<path d="M17.5 19H6a4 4 0 0 1-.5-8A7 7 0 0 1 19 9a5 5 0 0 1-1.5 10Z"/>',
-  game: '<path d="M8.5 8h7a6 6 0 0 1 5.7 7.8l-.5 1.6a2.7 2.7 0 0 1-4.4 1.1l-1.5-1.3H9.2l-1.5 1.3a2.7 2.7 0 0 1-4.4-1.1l-.5-1.6A6 6 0 0 1 8.5 8Z"/><path d="M7 11v4m-2-2h4m7-1h.01m2 2h.01"/>',
-  camera: '<path d="M5 7h3l1.2-2h5.6L16 7h3a2 2 0 0 1 2 2v9H3V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12.5" r="3.5"/>',
-  terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m5 0h5"/>',
-  shield: '<path d="M12 3 5 6v5c0 4.7 2.8 8.2 7 10 4.2-1.8 7-5.3 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/>',
-  link: '<path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  moon: '<path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/>',
-  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/>',
-  external: '<path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/>',
-  edit: '<path d="M13.5 6.5 17.5 10.5M4 20l4.2-1 10.3-10.3a2.8 2.8 0 0 0-4-4L4.2 15 4 20Z"/>',
-  check: '<path d="m5 12 4.2 4.2L19 6.5"/>'
-};
-
-const presetIcons = ['home', 'media', 'storage', 'network', 'monitor', 'download', 'cloud', 'terminal', 'code', 'shield', 'game', 'camera', 'link'];
 const accents = ['#6577f3', '#9a62db', '#e16482', '#e1874f', '#3aa59a', '#4c9bd6', '#8b70d6', '#d05c5c'];
 const state = { config: null, editing: false, query: '' };
 let selfhstTimer;
 let selfhstRequest = 0;
 
 function svg(name) {
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.link}</svg>`;
+  const nodes = lucideIcons[name] || lucideIcons.link;
+  const content = nodes.map(([tag, attributes]) => {
+    const attrs = Object.entries(attributes).map(([key, value]) => `${key}="${escapeHtml(value)}"`).join(' ');
+    return `<${tag} ${attrs}></${tag}>`;
+  }).join('');
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${content}</svg>`;
 }
 
 function escapeHtml(value) {
@@ -102,6 +85,17 @@ function renderSelfhstResults(icons = [], message = '') {
   }).join('') : `<p>${escapeHtml(message || 'No matching icons found.')}</p>`;
 }
 
+function iconLabel(name) {
+  return name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}
+
+function renderLucideResults(query = '') {
+  const term = query.trim().toLowerCase();
+  const selected = $('#serviceIcon').value;
+  const names = lucideIconNames.filter(name => !term || name.includes(term)).slice(0, 120);
+  $('#lucideResults').innerHTML = names.length ? names.map(name => `<button type="button" class="icon-choice${selected === name ? ' selected' : ''}" data-icon="${name}" title="${escapeHtml(iconLabel(name))}">${svg(name)}</button>`).join('') : '<p>No matching Lucide icons found.</p>';
+}
+
 async function searchSelfhst(query) {
   const term = query.trim();
   const request = ++selfhstRequest;
@@ -111,7 +105,7 @@ async function searchSelfhst(query) {
     const result = await api(`/api/icons?q=${encodeURIComponent(term)}`);
     if (request === selfhstRequest) renderSelfhstResults(result.icons, `No icons found for “${term}”.`);
   } catch {
-    if (request === selfhstRequest) renderSelfhstResults([], 'The icon library is temporarily unavailable. Presets and uploads still work.');
+    if (request === selfhstRequest) renderSelfhstResults([], 'The icon library is temporarily unavailable. Lucide icons and uploads still work.');
   }
 }
 
@@ -121,7 +115,7 @@ function render() {
   document.title = `${config.title} · Homego`;
   $('.brand-word').textContent = config.logoText ?? 'HOMEGO';
   document.body.classList.toggle('editing', state.editing);
-  $('#editBtn').innerHTML = svg(state.editing ? 'check' : 'edit');
+  $('#editBtn').innerHTML = svg(state.editing ? 'check' : 'pencil');
   $('#editBtn').ariaLabel = state.editing ? 'Finish editing' : 'Edit dashboard';
   $('#editBtn').title = state.editing ? 'Finish editing' : 'Edit dashboard';
   const query = state.query.trim().toLowerCase();
@@ -139,7 +133,7 @@ function render() {
           <button type="button" class="card-control" data-action="edit-service" data-group="${escapeHtml(group.id)}" data-service="${escapeHtml(service.id)}" aria-label="Edit ${escapeHtml(service.name)}">✎</button>
           <button type="button" class="card-control" data-action="delete-service" data-group="${escapeHtml(group.id)}" data-service="${escapeHtml(service.id)}" aria-label="Delete ${escapeHtml(service.name)}">×</button>
         </div>
-        <div class="card-top"><span class="service-icon${usesIconBackground(service) ? '' : ' icon-clear'}">${serviceIcon(service)}</span><span class="launch-icon">${svg('external')}</span></div>
+        <div class="card-top"><span class="service-icon${usesIconBackground(service) ? '' : ' icon-clear'}">${serviceIcon(service)}</span><span class="launch-icon">${svg('external-link')}</span></div>
         <div class="service-info"><h3 class="service-name">${escapeHtml(service.name)}</h3><p class="service-description">${escapeHtml(service.description || service.url)}</p></div>
       </a>`;
     }).join('');
@@ -185,6 +179,8 @@ function openService(groupId, serviceId = '') {
   $('#selfhstVariant').value = service?.iconVariant === 'light' ? 'light' : 'original';
   $('#serviceIconBackground').checked = service?.iconBackground !== false;
   selectIcon(service?.icon || 'link');
+  $('#lucideSearch').value = '';
+  renderLucideResults();
   $('#iconUpload').value = '';
   const selfhstReference = isSelfhst(service?.icon) ? service.icon.slice(3) : '';
   $('#selfhstSearch').value = selfhstReference;
@@ -203,7 +199,7 @@ function openGroup(groupId = '') {
   setTimeout(() => $('#groupName').focus(), 80);
 }
 
-$('#iconPicker').innerHTML = presetIcons.map(icon => `<button type="button" class="icon-choice" data-icon="${icon}" title="${icon}">${svg(icon)}</button>`).join('');
+renderLucideResults();
 $('#searchIcon').innerHTML = svg('search');
 $('#settingsBtn').innerHTML = svg('settings');
 
@@ -319,10 +315,12 @@ $('#groups').addEventListener('dragend', () => {
   $('.card.dragging', $('#groups'))?.classList.remove('dragging');
 });
 
-$('#iconPicker').addEventListener('click', event => {
+$('#lucideResults').addEventListener('click', event => {
   const button = event.target.closest('[data-icon]');
   if (button) selectIcon(button.dataset.icon);
 });
+
+$('#lucideSearch').addEventListener('input', event => renderLucideResults(event.target.value));
 
 $('#selfhstResults').addEventListener('click', event => {
   const button = event.target.closest('[data-sh-icon]');
